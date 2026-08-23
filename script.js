@@ -526,15 +526,16 @@ document.addEventListener('DOMContentLoaded', function() {
             detailImage.style.display = 'none';
         }
 
-        detailDesc.innerHTML = data.desc;
-        // แปะ Skeleton ให้รูปที่เพิ่งถูกดึงเข้ามาในหน้าผู้จัดทำ
-        detailDesc.querySelectorAll('.team-image').forEach(applySkeleton);
-
         if (pageKey === 'contact') {
+            detailDesc.innerHTML = data.desc;
             detailDesc.classList.add('no-indent');
         } else {
+            detailDesc.innerHTML = data.desc.split('\n\n').map(p => `<p>${p}</p>`).join('');
             detailDesc.classList.remove('no-indent');
         }
+        
+        // แปะ Skeleton ให้รูปที่เพิ่งถูกดึงเข้ามาในหน้าผู้จัดทำ
+        detailDesc.querySelectorAll('.team-image').forEach(applySkeleton);
 
         if (data.mapLink && data.mapLink.trim() !== '') {
             detailMapBtn.setAttribute('data-map-src', data.mapLink); 
